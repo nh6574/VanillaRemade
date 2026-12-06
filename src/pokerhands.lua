@@ -65,7 +65,7 @@ SMODS.PokerHand {
         { 'D_3', false }
     },
     evaluate = function(parts, hand)
-        return parts._highest
+        return parts._highest -- PokerHandParts from your mod should be prefixed (for example `parts.vremade__highest`)
     end
 }
 
