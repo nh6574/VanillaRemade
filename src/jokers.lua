@@ -3,7 +3,7 @@ This mod will use the default Joker atlas for convenience and to not redistribut
 It is recommended that you include your own atlas. Here's an example.
 
 SMODS.Atlas({
-    key = "key",
+    key = "atlas_key",
     path = "filename.png",
     px = 71,
     py = 95
@@ -13,14 +13,16 @@ SMODS.Atlas({
 -- Joker
 SMODS.Joker {
     key = "joker",
-    -- atlas = "key", -- here you can use the atlas created above, if you have one
+    -- atlas = "atlas_key", -- here you can use the atlas created above, if you have one
     pos = { x = 0, y = 0 },
     rarity = 1,
     blueprint_compat = true,
     cost = 2,
     discovered = true,
     --[[
-        Note: Unlike some vanilla Jokers that put values in card.ability, these examples will use card.ability.extra as it's best practice for modded Jokers, since card.ability is used for a lot of other values that might be accindentally written over.
+        Note: Unlike some vanilla Jokers that put values in card.ability,
+        these examples will use card.ability.extra as it's best practice for modded Jokers
+        since card.ability is used for a lot of other values that might be accidentally written over.
     ]]
     config = { extra = { mult = 4 }, },
     loc_vars = function(self, info_queue, card)
