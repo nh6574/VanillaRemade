@@ -46,13 +46,7 @@ SMODS.Consumable {
                         if rank.face then table.insert(faces, rank) end
                     end
                     local _rank = pseudorandom_element(faces, 'vremade_familiar_create').card_key
-                    local cen_pool = {}
-                    for _, enhancement_center in pairs(G.P_CENTER_POOLS["Enhanced"]) do
-                        if enhancement_center.key ~= 'm_stone' and not enhancement_center.overrides_base_rank then
-                            cen_pool[#cen_pool + 1] = enhancement_center.key
-                        end
-                    end
-                    local enhancement = SMODS.poll_enhancement { guaranteed = true, options = cen_pool, key = "vremade_spe_card" }
+                    local enhancement = SMODS.poll_enhancement { guaranteed = true, key = "vremade_spe_card", no_override = true, no_replace = true }
                     cards[i] = SMODS.add_card { set = "Base", rank = _rank, enhancement = enhancement, key_append = "vremade_familiar_card" }
                 end
                 SMODS.calculate_context({ playing_card_added = true, cards = cards })
@@ -101,13 +95,7 @@ SMODS.Consumable {
             func = function()
                 local cards = {}
                 for i = 1, card.ability.extra.cards do
-                    local cen_pool = {}
-                    for _, enhancement_center in pairs(G.P_CENTER_POOLS["Enhanced"]) do
-                        if enhancement_center.key ~= 'm_stone' and not enhancement_center.overrides_base_rank then
-                            cen_pool[#cen_pool + 1] = enhancement_center.key
-                        end
-                    end
-                    local enhancement = SMODS.poll_enhancement { guaranteed = true, options = cen_pool, key = "vremade_spe_card" }
+                    local enhancement = SMODS.poll_enhancement { guaranteed = true, key = "vremade_spe_card", no_override = true, no_replace = true }
                     cards[i] = SMODS.add_card { set = "Base", rank = 'Ace', enhancement = enhancement, key_append = "vremade_grim_card" }
                 end
                 SMODS.calculate_context({ playing_card_added = true, cards = cards })
@@ -161,13 +149,7 @@ SMODS.Consumable {
                         if rank_key ~= 'Ace' and not rank.face then table.insert(numbers, rank) end
                     end
                     local _rank = pseudorandom_element(numbers, 'vremade_incantation_create').card_key
-                    local cen_pool = {}
-                    for _, enhancement_center in pairs(G.P_CENTER_POOLS["Enhanced"]) do
-                        if enhancement_center.key ~= 'm_stone' and not enhancement_center.overrides_base_rank then
-                            cen_pool[#cen_pool + 1] = enhancement_center.key
-                        end
-                    end
-                    local enhancement = SMODS.poll_enhancement { guaranteed = true, options = cen_pool, key = "vremade_spe_card" }
+                    local enhancement = SMODS.poll_enhancement { guaranteed = true, key = "vremade_spe_card", no_override = true, no_replace = true }
                     cards[i] = SMODS.add_card { set = "Base", rank = _rank, enhancement = enhancement, key_append = "vremade_incantation_card" }
                 end
                 SMODS.calculate_context({ playing_card_added = true, cards = cards })
